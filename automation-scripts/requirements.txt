@@ -1,0 +1,29 @@
+# 自动化脚本依赖包
+# 安装命令: pip install -r requirements.txt
+
+# 基础自动化
+pyautogui>=0.9.54
+pyperclip>=1.8.2
+
+# 浏览器自动化
+selenium>=4.15.0
+playwright>=1.40.0
+webdriver-manager>=4.0.1
+
+# 办公软件操作
+openpyxl>=3.1.2
+python-docx>=1.1.0
+pandas>=2.1.0
+
+# Windows GUI自动化
+pywinauto>=0.6.8
+pywin32>=306
+
+# 任务调度
+schedule>=1.2.0
+APScheduler>=3.10.4
+
+# 其他实用工具
+requests>=2.31.0
+Pillow>=10.1.0
+numpy>=1.26.0

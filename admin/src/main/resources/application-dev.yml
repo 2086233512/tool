@@ -1,0 +1,31 @@
+server:
+    port: 8080
+
+database:
+    host: 127.0.0.1
+    port: 3306
+    db-name: tool
+    username: root
+    password: admin123
+
+redis:
+    host: 127.0.0.1
+    port: 6379
+    database: 0
+    password:
+
+minio:
+    endpoint: http://101.200.145.15:9000
+    accessKey: sds-admin
+    secretKey: sds@123.
+    bucket-name: sds-cli
+
+# token配置
+token:
+    # 令牌自定义标识
+    header: Authorization
+    # 令牌密钥
+    secret: abcdefghijklmnopqrstuvwxyz
+    # 令牌有效期（默认30分钟）
+    expireTime: 30
+

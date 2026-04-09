@@ -1,0 +1,20 @@
+{
+  "name": "新工作流",
+  "nodes": [
+    {
+      "name": "打开网页",
+      "category": "浏览器",
+      "inputs": [],
+      "outputs": [],
+      "parameters": {
+        "url": "https://www.baidu.com"
+      },
+      "position": [
+        312,
+        183
+      ],
+      "type": "browser_open"
+    }
+  ],
+  "connections": []
+}
