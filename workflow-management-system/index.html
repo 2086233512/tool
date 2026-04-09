@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全能工作流管理系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <div id="app" class="min-h-screen">
+        <!-- 登录页面 -->
+        <div id="login-page" class="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-500 to-cyan-600 p-4">
+            <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-md">
+                <div class="text-center mb-8">
+                    <h1 class="text-3xl font-bold text-gray-800">全能工作流管理系统</h1>
+                    <p class="text-gray-600 mt-2">自动化您的工作流程</p>
+                </div>
+                <form id="login-form" class="space-y-6">
+                    <div>
+                        <label for="username" class="block text-sm font-medium text-gray-700">用户名</label>
+                        <input id="username" name="username" type="text" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700">密码</label>
+                        <input id="password" name="password" type="password" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div>
+                        <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-200">
+                            登录
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 主应用界面 -->
+        <div id="main-app" class="hidden">
+            <!-- 侧边栏 -->
+            <aside class="fixed inset-y-0 left-0 w-64 bg-gray-800 text-white shadow-lg z-10">
+                <div class="flex items-center justify-center h-16 border-b border-gray-700">
+                    <h1 class="text-xl font-bold">工作流管理系统</h1>
+                </div>
+                <nav class="mt-5 px-2">
+                    <a href="#" data-page="workflow-create" class="nav-item group flex items-center px-2 py-2 text-base font-medium rounded-md bg-gray-900 text-white">
+                        <i class="fas fa-plus-circle mr-3 text-blue-400"></i>
+                        创建工作流
+                    </a>
+                    <a href="#" data-page="workflow-list" class="nav-item group flex items-center px-2 py-2 text-base font-medium rounded-md text-gray-300 hover:bg-gray-700 hover:text-white mt-1">
+                        <i class="fas fa-list mr-3 text-gray-400 group-hover:text-blue-400"></i>
+                        工作流列表
+                    </a>
+                    <a href="#" data-page="record-list" class="nav-item group flex items-center px-2 py-2 text-base font-medium rounded-md text-gray-300 hover:bg-gray-700 hover:text-white mt-1">
+                        <i class="fas fa-history mr-3 text-gray-400 group-hover:text-blue-400"></i>
+                        运行记录
+                    </a>
+                    <a href="#" data-page="settings" class="nav-item group flex items-center px-2 py-2 text-base font-medium rounded-md text-gray-300 hover:bg-gray-700 hover:text-white mt-1">
+                        <i class="fas fa-cog mr-3 text-gray-400 group-hover:text-blue-400"></i>
+                        系统设置
+                    </a>
+                </nav>
+                <div class="absolute bottom-0 w-full p-4 border-t border-gray-700">
+                    <button id="logout-btn" class="w-full flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-700 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
+                        <i class="fas fa-sign-out-alt mr-2"></i> 退出登录
+                    </button>
+                </div>
+            </aside>
+
+            <!-- 主内容区 -->
+            <main class="ml-64 p-8">
+                <!-- 工作流创建页面 -->
+                <div id="workflow-create-page" class="page-content">
+                    <h2 class="text-2xl font-bold mb-6">创建工作流</h2>
+                    
+                    <!-- 工具栏 -->
+                    <div class="bg-white p-4 rounded-lg shadow-md mb-6 flex justify-between items-center">
+                        <div class="flex items-center space-x-4">
+                            <input type="text" id="workflow-name" placeholder="工作流名称" class="border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button id="undo-btn" class="p-2 rounded-md hover:bg-gray-200" title="撤销">
+                                <i class="fas fa-undo"></i>
+                            </button>
+                            <button id="redo-btn" class="p-2 rounded-md hover:bg-gray-200" title="重做">
+                                <i class="fas fa-redo"></i>
+                            </button>
+                            <button id="save-btn" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 flex items-center">
+                                <i class="fas fa-save mr-2"></i> 保存
+                            </button>
+                            <button id="import-btn" class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 flex items-center">
+                                <i class="fas fa-upload mr-2"></i> 导入
+                            </button>
+                            <button id="run-btn" class="px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 flex items-center">
+                                <i class="fas fa-play mr-2"></i> 运行
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex h-[calc(100vh-220px)]">
+                        <!-- 节点面板 -->
+                        <div class="w-64 bg-white p-4 rounded-lg shadow-md mr-6 overflow-y-auto">
+                            <h3 class="font-bold mb-4 text-gray-700">节点类型</h3>
+                            <div class="space-y-4">
+                                <div class="node-type bg-blue-100 p-3 rounded-md cursor-grab" data-type="browser">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-globe text-blue-500 mr-3"></i>
+                                        <span>浏览器操作</span>
+                                    </div>
+                                </div>
+                                <div class="node-type bg-green-100 p-3 rounded-md cursor-grab" data-type="file">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-file text-green-500 mr-3"></i>
+                                        <span>文件操作</span>
+                                    </div>
+                                </div>
+                                <div class="node-type bg-yellow-100 p-3 rounded-md cursor-grab" data-type="software">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-desktop text-yellow-500 mr-3"></i>
+                                        <span>软件启动</span>
+                                    </div>
+                                </div>
+                                <div class="node-type bg-purple-100 p-3 rounded-md cursor-grab" data-type="script">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-code text-purple-500 mr-3"></i>
+                                        <span>脚本执行</span>
+                                    </div>
+                                </div>
+                                <div class="node-type bg-gray-100 p-3 rounded-md cursor-grab" data-type="condition">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-random text-gray-500 mr-3"></i>
+                                        <span>条件判断</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 画布 -->
+                        <div id="workflow-canvas" class="flex-1 bg-gray-200 rounded-lg shadow-md relative overflow-hidden">
+                            <div class="absolute inset-0" id="canvas-container"></div>
+                            <div class="absolute bottom-4 right-4 text-sm text-gray-500">
+                                提示: 从左侧拖拽节点到此处，连接节点创建工作流
+                            </div>
+                        </div>
+
+                        <!-- 节点配置面板 -->
+                        <div id="node-config-panel" class="w-80 bg-white p-4 rounded-lg shadow-md ml-6 hidden overflow-y-auto">
+                            <h3 class="font-bold mb-4 text-gray-700">节点配置</h3>
+                            <form id="node-config-form">
+                                <!-- 配置项将根据节点类型动态生成 -->
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 工作流列表页面 -->
+                <div id="workflow-list-page" class="page-content hidden">
+                    <h2 class="text-2xl font-bold mb-6">工作流列表</h2>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="relative">
+                                <input type="text" id="workflow-search" placeholder="搜索工作流..." class="pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                            </div>
+                        </div>
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead>
+                                <tr>
+                                    <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">名称</th>
+                                    <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">创建时间</th>
+                                    <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">状态</th>
+                                    <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="workflow-table-body" class="bg-white divide-y divide-gray-200">
+                                <!-- 工作流列表将动态生成 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 运行记录页面 -->
+                <div id="record-list-page" class="page-content hidden">
+                    <h2 class="text-2xl font-bold mb-6">运行记录</h2>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex justify-between items-center mb-4 flex-wrap gap-4">
+                            <div class="relative">
+                                <input type="text" id="record-search" placeholder="搜索记录..." class="pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                            </div>
+                            <div class="flex space-x-2">
+                                <select id="status-filter" class="border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="all">所有状态</option>
+                                    <option value="running">运行中</option>
+                                    <option value="success">成功</option>
+                                    <option value="failed">失败</option>
+                                </select>
+                            </div>
+                        </div>
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead>
+                                <tr>
+                                    <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">工作流名称</th>
+                                    <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">运行时间</th>
+                                    <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">状态</th>
+                                    <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="record-table-body" class="bg-white divide-y divide-gray-200">
+                                <!-- 运行记录将动态生成 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 系统设置页面 -->
+                <div id="settings-page" class="page-content hidden">
+                    <h2 class="text-2xl font-bold mb-6">系统设置</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h3 class="text-lg font-semibold mb-4">基础配置</h3>
+                            <form id="basic-settings-form">
+                                <div class="mb-4">
+                                    <label for="default-folder" class="block text-sm font-medium text-gray-700">默认文件夹路径</label>
+                                    <input type="text" id="default-folder" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div class="mb-4">
+                                    <label for="python-path" class="block text-sm font-medium text-gray-700">Python 脚本路径</label>
+                                    <input type="text" id="python-path" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">保存配置</button>
+                            </form>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h3 class="text-lg font-semibold mb-4">个人信息</h3>
+                            <form id="user-info-form">
+                                <div class="mb-4">
+                                    <label for="user-name" class="block text-sm font-medium text-gray-700">姓名</label>
+                                    <input type="text" id="user-name" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div class="mb-4">
+                                    <label for="user-email" class="block text-sm font-medium text-gray-700">邮箱</label>
+                                    <input type="email" id="user-email" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">更新信息</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 日志弹窗 -->
+    <div id="log-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl w-11/12 max-w-4xl max-h-[80vh] flex flex-col">
+            <div class="flex justify-between items-center p-4 border-b">
+                <h3 class="text-lg font-bold" id="log-modal-title">运行日志</h3>
+                <button id="close-log-modal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="p-4 overflow-y-auto flex-1" id="log-content">
+                <!-- 日志内容将动态生成 -->
+            </div>
+            <div class="p-4 border-t flex justify-end">
+                <button id="close-log-btn" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/workflow-create.js"></script>
+    <script src="js/workflow-list.js"></script>
+    <script src="js/record-list.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>
