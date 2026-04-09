@@ -95,11 +95,146 @@ function handleCurrentChange(val) {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .pagination-container {
-  background: #fff;
+  background: var(--neutral-50);
+  padding: 16px;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+  margin-top: 24px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
 }
+
+.pagination-container:hover {
+  box-shadow: var(--shadow-md);
+}
+
 .pagination-container.hidden {
   display: none;
+}
+
+// 适配暗黑模式
+html.dark .pagination-container {
+  background: var(--neutral-800);
+  box-shadow: none;
+  border: 1px solid var(--neutral-700);
+}
+
+html.dark .pagination-container:hover {
+  box-shadow: var(--shadow-md);
+}
+
+// 自定义分页组件样式
+:deep(.el-pagination) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  
+  .el-pagination__sizes {
+    margin-right: 16px;
+    
+    .el-select .el-input {
+      width: 120px;
+      
+      .el-input__wrapper {
+        border-radius: var(--border-radius-md);
+        transition: all var(--transition-fast);
+        
+        &:hover {
+          box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        &.is-focus {
+          box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+      }
+    }
+  }
+  
+  .el-pagination__total {
+    color: var(--neutral-600);
+    font-size: 14px;
+  }
+  
+  .el-pager {
+    display: flex;
+    gap: 4px;
+    
+    li {
+      border-radius: var(--border-radius-md);
+      transition: all var(--transition-fast);
+      margin: 0;
+      
+      &:hover {
+        color: var(--primary);
+        transform: translateY(-1px);
+      }
+      
+      &.active {
+        background-color: var(--primary);
+        color: white;
+        
+        &:hover {
+          background-color: var(--primary-dark);
+          color: white;
+        }
+      }
+    }
+  }
+  
+  .el-pagination__prev,
+  .el-pagination__next {
+    border-radius: var(--border-radius-md);
+    transition: all var(--transition-fast);
+    
+    &:hover:not(.is-disabled) {
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+  }
+  
+  .el-pagination__jump {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+    input {
+      border-radius: var(--border-radius-md);
+      transition: all var(--transition-fast);
+      
+      &:hover {
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      }
+      
+      &:focus {
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+      }
+    }
+  }
+}
+
+// 适配暗黑模式
+html.dark :deep(.el-pagination) {
+  .el-pagination__total {
+    color: var(--neutral-400);
+  }
+  
+  .el-pager {
+    li {
+      &:hover {
+        color: var(--primary-light);
+      }
+    }
+  }
+  
+  .el-pagination__prev,
+  .el-pagination__next {
+    &:hover:not(.is-disabled) {
+      color: var(--primary-light);
+    }
+  }
 }
 </style>

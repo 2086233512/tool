@@ -71,6 +71,11 @@ const activeMenu = computed(() => {
 <style lang="scss" scoped>
 .sidebar-container {
   background-color: v-bind(getMenuBackground);
+  border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0;
+  margin: 16px 0 16px 16px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  transition: all var(--transition-normal);
   
   .scrollbar-wrapper {
     background-color: v-bind(getMenuBackground);
@@ -80,10 +85,18 @@ const activeMenu = computed(() => {
     border: none;
     height: 100%;
     width: 100% !important;
+    padding: 8px 0;
     
     .el-menu-item, .el-sub-menu__title {
+      height: 48px;
+      line-height: 48px;
+      margin: 4px 8px;
+      border-radius: var(--border-radius-md);
+      transition: all var(--transition-fast);
+      
       &:hover {
         background-color: var(--menu-hover, rgba(0, 0, 0, 0.06)) !important;
+        transform: translateX(4px);
       }
     }
 
@@ -92,12 +105,41 @@ const activeMenu = computed(() => {
       
       &.is-active {
         color: var(--menu-active-text, #409eff);
-        background-color: var(--menu-hover, rgba(0, 0, 0, 0.06)) !important;
+        background-color: rgba(59, 130, 246, 0.1) !important;
+        font-weight: 500;
+        position: relative;
+        
+        &:before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 12px;
+          bottom: 12px;
+          width: 3px;
+          background-color: var(--menu-active-text, #409eff);
+          border-radius: 0 3px 3px 0;
+        }
       }
     }
 
     .el-sub-menu__title {
       color: v-bind(getMenuTextColor);
+      
+      .el-sub-menu__icon-arrow {
+        transition: all var(--transition-fast);
+      }
+    }
+
+    .el-sub-menu .el-menu {
+      padding: 0;
+      
+      .el-menu-item {
+        padding-left: 48px !important;
+        
+        &:hover {
+          transform: translateX(8px);
+        }
+      }
     }
   }
 }

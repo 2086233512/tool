@@ -95,11 +95,11 @@ function setLayout() {
   right: 0;
   z-index: 9;
   width: calc(100% - #{vars.$base-sidebar-width});
-  transition: width 0.28s;
+  transition: all var(--transition-normal);
 }
 
 .hideSidebar .fixed-header {
-  width: calc(100% - 54px);
+  width: calc(100% - #{vars.$sidebar-collapsed-width});
 }
 
 .sidebarHide .fixed-header {
@@ -108,5 +108,94 @@ function setLayout() {
 
 .mobile .fixed-header {
   width: 100%;
+}
+
+// 响应式设计
+@media (max-width: 1200px) {
+  .fixed-header {
+    width: calc(100% - 200px);
+  }
+  
+  .hideSidebar .fixed-header {
+    width: calc(100% - 60px);
+  }
+}
+
+@media (max-width: 992px) {
+  .app-wrapper {
+    flex-direction: column;
+  }
+  
+  .sidebar-container {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    z-index: 1000;
+    margin: 0;
+    border-radius: 0;
+  }
+  
+  .main-container {
+    width: 100%;
+  }
+  
+  .fixed-header {
+    width: 100%;
+  }
+  
+  .app-main {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 16px;
+  }
+  
+  .right-menu {
+    gap: 4px;
+    padding-right: 8px;
+  }
+  
+  .right-menu-item {
+    padding: 6px 8px;
+    font-size: 16px;
+  }
+  
+  .user-nickname {
+    display: none;
+  }
+  
+  .app-main {
+    padding: 12px;
+  }
+  
+  .upload-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 32px 24px;
+  }
+  
+  .login-header .system-title {
+    font-size: 20px;
+  }
+  
+  .login-input {
+    height: 44px;
+  }
+  
+  .login-input input {
+    height: 44px;
+  }
+  
+  .login-button {
+    height: 44px;
+  }
 }
 </style>

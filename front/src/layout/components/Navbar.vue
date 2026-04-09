@@ -32,15 +32,21 @@
 
       <el-dropdown @command="handleCommand" class="avatar-container right-menu-item hover-effect" trigger="hover">
         <div class="avatar-wrapper">
-          <img :src="userStore.avatar" class="user-avatar" />
-          <span class="user-nickname"> {{ userStore.nickName }} </span>
+          <div class="avatar-circle">
+            <img :src="userStore.avatar" class="user-avatar" />
+          </div>
+          <span class="user-nickname">{{ userStore.nickName }}</span>
         </div>
         <template #dropdown>
           <el-dropdown-menu>
             <router-link to="/user/profile">
-              <el-dropdown-item>个人中心</el-dropdown-item>
+              <el-dropdown-item>
+                <svg-icon icon-class="user" class="dropdown-icon" />
+                <span>个人中心</span>
+              </el-dropdown-item>
             </router-link>
             <el-dropdown-item divided command="logout">
+              <svg-icon icon-class="exit" class="dropdown-icon" />
               <span>退出登录</span>
             </el-dropdown-item>
           </el-dropdown-menu>
@@ -112,32 +118,39 @@ function toggleTheme() {
 
 <style lang='scss' scoped>
 .navbar {
-  height: 50px;
+  height: 64px;
   overflow: hidden;
   position: relative;
   background: var(--navbar-bg);
-  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-normal);
 
   .hamburger-container {
-    line-height: 46px;
+    line-height: 64px;
     height: 100%;
     float: left;
     cursor: pointer;
-    transition: background 0.3s;
+    transition: all var(--transition-fast);
     -webkit-tap-highlight-color: transparent;
+    padding: 0 16px;
 
     &:hover {
-      background: rgba(0, 0, 0, 0.025);
+      background: var(--navbar-hover);
+      border-radius: var(--border-radius-md);
+      margin: 8px 8px;
+      height: 48px;
+      line-height: 48px;
     }
   }
 
   .breadcrumb-container {
     float: left;
+    margin-left: 16px;
   }
 
   .topmenu-container {
     position: absolute;
-    left: 50px;
+    left: 72px;
   }
 
   .errLog-container {
@@ -148,76 +161,101 @@ function toggleTheme() {
   .right-menu {
     float: right;
     height: 100%;
-    line-height: 50px;
+    line-height: 64px;
     display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-right: 16px;
 
     &:focus {
       outline: none;
     }
 
     .right-menu-item {
-      display: inline-block;
-      padding: 0 8px;
-      height: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      height: 40px;
       font-size: 18px;
-      color: #5a5e66;
+      color: var(--navbar-text);
       vertical-align: text-bottom;
+      border-radius: var(--border-radius-md);
+      transition: all var(--transition-fast);
 
       &.hover-effect {
         cursor: pointer;
-        transition: background 0.3s;
 
         &:hover {
-          background: rgba(0, 0, 0, 0.025);
+          background: var(--navbar-hover);
+          transform: translateY(-1px);
         }
       }
 
       &.theme-switch-wrapper {
-        display: flex;
-        align-items: center;
-
         svg {
-          transition: transform 0.3s;
+          transition: all var(--transition-fast);
           
           &:hover {
-            transform: scale(1.15);
+            transform: scale(1.15) rotate(15deg);
           }
         }
       }
     }
 
     .avatar-container {
-      margin-right: 0px;
-      padding-right: 0px;
+      margin-right: 0;
+      padding-right: 0;
 
       .avatar-wrapper {
-        margin-top: 10px;
-        right: 5px;
-        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 16px;
+        border-radius: var(--border-radius-md);
+        transition: all var(--transition-fast);
+
+        &:hover {
+          background: var(--navbar-hover);
+        }
+
+        .avatar-circle {
+          position: relative;
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          overflow: hidden;
+          border: 2px solid var(--primary-light);
+          transition: all var(--transition-fast);
+
+          &:hover {
+            border-color: var(--primary);
+            transform: scale(1.05);
+          }
+        }
 
         .user-avatar {
           cursor: pointer;
-          width: 30px;
-          height: 30px;
-          border-radius: 50%;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
         }
 
         .user-nickname{
-          position: relative;
-          left: 5px;
-          bottom: 10px;
           font-size: 14px;
-          font-weight: bold;
-        }
-
-        i {
-          cursor: pointer;
-          position: absolute;
-          right: -20px;
-          top: 25px;
-          font-size: 12px;
+          font-weight: 500;
+          color: var(--navbar-text);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          max-width: 120px;
         }
       }
+    }
+
+    .dropdown-icon {
+      margin-right: 8px;
+      font-size: 16px;
     }
   }
 }

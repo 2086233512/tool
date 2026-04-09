@@ -1,42 +1,71 @@
-// base color
-$blue: #324157;
-$light-blue: #333c46;
-$red: #C03639;
-$pink: #E65D6E;
-$green: #30B08F;
-$tiffany: #4AB7BD;
-$yellow: #FEC171;
-$panGreen: #30B08F;
+// 现代化色彩方案
+$primary: #3b82f6;
+$primary-light: #93c5fd;
+$primary-dark: #1d4ed8;
+$secondary: #8b5cf6;
+$success: #10b981;
+$warning: #f59e0b;
+$danger: #ef4444;
+$info: #6366f1;
+
+// 中性色
+$neutral-50: #f9fafb;
+$neutral-100: #f3f4f6;
+$neutral-200: #e5e7eb;
+$neutral-300: #d1d5db;
+$neutral-400: #9ca3af;
+$neutral-500: #6b7280;
+$neutral-600: #4b5563;
+$neutral-700: #374151;
+$neutral-800: #1f2937;
+$neutral-900: #111827;
 
 // 默认主题变量
-$menuText: #bfcbd9;
-$menuActiveText: #409eff;
-$menuBg: #304156;
-$menuHover: #263445;
+$menuText: $neutral-400;
+$menuActiveText: $primary;
+$menuBg: $neutral-800;
+$menuHover: $neutral-700;
 
 // 浅色主题theme-light
 $menuLightBg: #ffffff;
-$menuLightHover: #f0f1f5;
-$menuLightText: #303133;
-$menuLightActiveText: #409EFF;
+$menuLightHover: $neutral-100;
+$menuLightText: $neutral-700;
+$menuLightActiveText: $primary;
 
 // 基础变量
-$base-sidebar-width: 200px;
-$sideBarWidth: 200px;
+$base-sidebar-width: 240px;
+$sideBarWidth: 240px;
+$sidebar-collapsed-width: 80px;
 
 // 菜单暗色变量
-$base-menu-color: #bfcbd9;
-$base-menu-color-active: #f4f4f5;
-$base-menu-background: #304156;
-$base-sub-menu-background: #1f2d3d;
-$base-sub-menu-hover: #001528;
+$base-menu-color: $neutral-400;
+$base-menu-color-active: $primary;
+$base-menu-background: $neutral-800;
+$base-sub-menu-background: $neutral-900;
+$base-sub-menu-hover: $neutral-700;
 
 // 组件变量
-$--color-primary: #409EFF;
-$--color-success: #67C23A;
-$--color-warning: #E6A23C;
-$--color-danger: #F56C6C;
-$--color-info: #909399;
+$--color-primary: $primary;
+$--color-success: $success;
+$--color-warning: $warning;
+$--color-danger: $danger;
+$--color-info: $info;
+
+// 设计变量
+$border-radius-sm: 0.25rem;
+$border-radius-md: 0.375rem;
+$border-radius-lg: 0.5rem;
+$border-radius-xl: 0.75rem;
+
+$shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+$shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+$shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+$shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+// 过渡动画
+$transition-fast: 150ms ease-in-out;
+$transition-normal: 200ms ease-in-out;
+$transition-slow: 300ms ease-in-out;
 
 :export {
   menuText: $menuText;
@@ -48,21 +77,45 @@ $--color-info: #909399;
   menuLightText: $menuLightText;
   menuLightActiveText: $menuLightActiveText;
   sideBarWidth: $sideBarWidth;
+  sidebarCollapsedWidth: $sidebar-collapsed-width;
   // 导出基础颜色
-  blue: $blue;
-  lightBlue: $light-blue;
-  red: $red;
-  pink: $pink;
-  green: $green;
-  tiffany: $tiffany;
-  yellow: $yellow;
-  panGreen: $panGreen;
+  primary: $primary;
+  primaryLight: $primary-light;
+  primaryDark: $primary-dark;
+  secondary: $secondary;
+  success: $success;
+  warning: $warning;
+  danger: $danger;
+  info: $info;
+  // 中性色
+  neutral50: $neutral-50;
+  neutral100: $neutral-100;
+  neutral200: $neutral-200;
+  neutral300: $neutral-300;
+  neutral400: $neutral-400;
+  neutral500: $neutral-500;
+  neutral600: $neutral-600;
+  neutral700: $neutral-700;
+  neutral800: $neutral-800;
+  neutral900: $neutral-900;
   // 导出组件颜色
   colorPrimary: $--color-primary;
   colorSuccess: $--color-success;
   colorWarning: $--color-warning;
   colorDanger: $--color-danger;
   colorInfo: $--color-info;
+  // 设计变量
+  borderRadiusSm: $border-radius-sm;
+  borderRadiusMd: $border-radius-md;
+  borderRadiusLg: $border-radius-lg;
+  borderRadiusXl: $border-radius-xl;
+  shadowSm: $shadow-sm;
+  shadowMd: $shadow-md;
+  shadowLg: $shadow-lg;
+  shadowXl: $shadow-xl;
+  transitionFast: $transition-fast;
+  transitionNormal: $transition-normal;
+  transitionSlow: $transition-slow;
 }
 
 // CSS变量定义
@@ -71,9 +124,52 @@ $--color-info: #909399;
   --sidebar-bg: #{$menuBg};
   --sidebar-text: #{$menuText};
   --menu-hover: #{$menuHover};
+  --menu-active-text: #{$menuActiveText};
   
   --navbar-bg: #ffffff;
-  --navbar-text: #303133;
+  --navbar-text: #{$neutral-700};
+  --navbar-hover: #{$neutral-100};
+  
+  /* 主色调 */
+  --primary: #{$primary};
+  --primary-light: #{$primary-light};
+  --primary-dark: #{$primary-dark};
+  --secondary: #{$secondary};
+  --success: #{$success};
+  --warning: #{$warning};
+  --danger: #{$danger};
+  --info: #{$info};
+  
+  /* 中性色 */
+  --neutral-50: #{$neutral-50};
+  --neutral-100: #{$neutral-100};
+  --neutral-200: #{$neutral-200};
+  --neutral-300: #{$neutral-300};
+  --neutral-400: #{$neutral-400};
+  --neutral-500: #{$neutral-500};
+  --neutral-600: #{$neutral-600};
+  --neutral-700: #{$neutral-700};
+  --neutral-800: #{$neutral-800};
+  --neutral-900: #{$neutral-900};
+  
+  /* 设计变量 */
+  --border-radius-sm: #{$border-radius-sm};
+  --border-radius-md: #{$border-radius-md};
+  --border-radius-lg: #{$border-radius-lg};
+  --border-radius-xl: #{$border-radius-xl};
+  
+  --shadow-sm: #{$shadow-sm};
+  --shadow-md: #{$shadow-md};
+  --shadow-lg: #{$shadow-lg};
+  --shadow-xl: #{$shadow-xl};
+  
+  --transition-fast: #{$transition-fast};
+  --transition-normal: #{$transition-normal};
+  --transition-slow: #{$transition-slow};
+  
+  /* 布局变量 */
+  --sidebar-width: #{$sideBarWidth};
+  --sidebar-collapsed-width: #{$sidebar-collapsed-width};
   
   /* splitpanes default-theme 变量 */
   --splitpanes-default-bg: #ffffff;
@@ -83,48 +179,70 @@ $--color-info: #909399;
 // 暗黑模式变量
 html.dark {
   /* 默认通用 */
-  --el-bg-color: #141414;
-  --el-bg-color-overlay: #1d1e1f;
-  --el-text-color-primary: #ffffff;
-  --el-text-color-regular: #d0d0d0;
-  --el-border-color: #434343;
-  --el-border-color-light: #434343;
+  --el-bg-color: #{$neutral-900};
+  --el-bg-color-overlay: #{$neutral-800};
+  --el-text-color-primary: #{$neutral-50};
+  --el-text-color-regular: #{$neutral-300};
+  --el-border-color: #{$neutral-700};
+  --el-border-color-light: #{$neutral-700};
 
   /* 侧边栏 */
-  --sidebar-bg: #141414;
-  --sidebar-text: #ffffff;
-  --menu-hover: #2d2d2d;
-  --menu-active-text: #{$menuActiveText};
+  --sidebar-bg: #{$neutral-900};
+  --sidebar-text: #{$neutral-400};
+  --menu-hover: #{$neutral-800};
+  --menu-active-text: #{$primary};
 
   /* 顶部导航栏 */
-  --navbar-bg: #141414;
-  --navbar-text: #ffffff;
-  --navbar-hover: #141414;
+  --navbar-bg: #{$neutral-900};
+  --navbar-text: #{$neutral-300};
+  --navbar-hover: #{$neutral-800};
 
   /* 标签栏 */
-  --tags-bg: #141414;
-  --tags-item-bg: #1d1e1f;
-  --tags-item-border: #303030;
-  --tags-item-text: #d0d0d0;
-  --tags-item-hover: #2d2d2d;
-  --tags-close-hover: #64666a;
+  --tags-bg: #{$neutral-900};
+  --tags-item-bg: #{$neutral-800};
+  --tags-item-border: #{$neutral-700};
+  --tags-item-text: #{$neutral-400};
+  --tags-item-hover: #{$neutral-700};
+  --tags-close-hover: #{$neutral-500};
+
+  /* 主色调 */
+  --primary: #{$primary};
+  --primary-light: #{$primary-light};
+  --primary-dark: #{$primary-dark};
+  --secondary: #{$secondary};
+  --success: #{$success};
+  --warning: #{$warning};
+  --danger: #{$danger};
+  --info: #{$info};
+
+  /* 中性色 */
+  --neutral-50: #{$neutral-50};
+  --neutral-100: #{$neutral-100};
+  --neutral-200: #{$neutral-200};
+  --neutral-300: #{$neutral-300};
+  --neutral-400: #{$neutral-400};
+  --neutral-500: #{$neutral-500};
+  --neutral-600: #{$neutral-600};
+  --neutral-700: #{$neutral-700};
+  --neutral-800: #{$neutral-800};
+  --neutral-900: #{$neutral-900};
 
   /* splitpanes 组件暗黑模式变量 */
-  --splitpanes-bg: #141414;
-  --splitpanes-border: #303030;
-  --splitpanes-splitter-bg: #1d1e1f;
-  --splitpanes-splitter-hover-bg: #2d2d2d;
+  --splitpanes-bg: #{$neutral-900};
+  --splitpanes-border: #{$neutral-700};
+  --splitpanes-splitter-bg: #{$neutral-800};
+  --splitpanes-splitter-hover-bg: #{$neutral-700};
 
   /* blockquote 暗黑模式变量 */
-  --blockquote-bg: #1d1e1f;
-  --blockquote-border: #303030;
-  --blockquote-text: #d0d0d0;
+  --blockquote-bg: #{$neutral-800};
+  --blockquote-border: #{$neutral-700};
+  --blockquote-text: #{$neutral-300};
   
   /* Cron 时间表达式 模式变量 */
-  --cron-border: #303030;
+  --cron-border: #{$neutral-700};
 
   /* splitpanes default-theme 暗黑模式变量 */
-  --splitpanes-default-bg: #141414;
+  --splitpanes-default-bg: #{$neutral-900};
 
   /* 侧边栏菜单覆盖 */
    .sidebar-container {

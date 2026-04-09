@@ -17,23 +17,32 @@
       v-if="!disabled"
     >
       <!-- 上传按钮 -->
-      <el-button type="primary">选取文件</el-button>
+      <el-button type="primary" class="upload-button">
+        <svg-icon icon-class="upload" class="upload-icon" />
+        选取文件
+      </el-button>
     </el-upload>
     <!-- 上传提示 -->
-    <div class="el-upload__tip" v-if="showTip && !disabled">
+    <div class="upload-tip" v-if="showTip && !disabled">
       请上传
-      <template v-if="fileSize"> 大小不超过 <b style="color: #f56c6c">{{ fileSize }}MB</b> </template>
-      <template v-if="fileType"> 格式为 <b style="color: #f56c6c">{{ fileType.join("/") }}</b> </template>
+      <template v-if="fileSize"> 大小不超过 <b style="color: var(--danger)">{{ fileSize }}MB</b> </template>
+      <template v-if="fileType"> 格式为 <b style="color: var(--danger)">{{ fileType.join("/") }}</b> </template>
       的文件
     </div>
     <!-- 文件列表 -->
-    <transition-group ref="uploadFileList" class="upload-file-list el-upload-list el-upload-list--text" name="el-fade-in-linear" tag="ul">
-      <li :key="file.uid" class="el-upload-list__item ele-upload-list__item-content" v-for="(file, index) in fileList">
-        <el-link :href="`${baseUrl}${file.url}`" :underline="false" target="_blank">
-          <span class="el-icon-document"> {{ getFileName(file.name) }} </span>
-        </el-link>
-        <div class="ele-upload-list__item-content-action">
-          <el-link :underline="false" @click="handleDelete(index)" type="danger" v-if="!disabled">&nbsp;删除</el-link>
+    <transition-group ref="uploadFileList" class="upload-file-list" name="file-fade" tag="ul">
+      <li :key="file.uid" class="upload-file-item" v-for="(file, index) in fileList">
+        <div class="file-info">
+          <svg-icon icon-class="document" class="file-icon" />
+          <el-link :href="`${baseUrl}${file.url}`" :underline="false" target="_blank" class="file-name">
+            {{ getFileName(file.name) }}
+          </el-link>
+        </div>
+        <div class="file-actions" v-if="!disabled">
+          <el-link :underline="false" @click="handleDelete(index)" type="danger" class="delete-link">
+            <svg-icon icon-class="delete" class="delete-icon" />
+            删除
+          </el-link>
         </div>
       </li>
     </transition-group>
@@ -230,27 +239,149 @@ onMounted(() => {
 })
 </script>
 <style scoped lang="scss">
-.file-upload-darg {
-  opacity: 0.5;
-  background: #c8ebfb;
+.upload-file {
+  width: 100%;
 }
+
 .upload-file-uploader {
-  margin-bottom: 5px;
+  margin-bottom: 16px;
 }
-.upload-file-list .el-upload-list__item {
-  border: 1px solid #e4e7ed;
-  line-height: 2;
-  margin-bottom: 10px;
-  position: relative;
-  transition: none !important;
+
+.upload-button {
+  border-radius: var(--border-radius-md);
+  transition: all var(--transition-fast);
+  
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+  
+  .upload-icon {
+    margin-right: 8px;
+  }
 }
-.upload-file-list .ele-upload-list__item-content {
+
+.upload-tip {
+  font-size: 13px;
+  color: var(--neutral-500);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.upload-file-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.upload-file-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: inherit;
+  padding: 12px 16px;
+  background: var(--neutral-50);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--border-radius-md);
+  margin-bottom: 12px;
+  transition: all var(--transition-fast);
+  
+  &:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
 }
-.ele-upload-list__item-content-action .el-link {
-  margin-right: 10px;
+
+.file-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  overflow: hidden;
+}
+
+.file-icon {
+  color: var(--primary);
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.file-name {
+  font-size: 14px;
+  color: var(--neutral-700);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  transition: color var(--transition-fast);
+  
+  &:hover {
+    color: var(--primary);
+  }
+}
+
+.file-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.delete-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all var(--transition-fast);
+  
+  &:hover {
+    color: var(--danger);
+    transform: translateX(2px);
+  }
+  
+  .delete-icon {
+    font-size: 14px;
+  }
+}
+
+.file-upload-darg {
+  opacity: 0.5;
+  background: rgba(59, 130, 246, 0.1);
+  border: 2px dashed var(--primary-light) !important;
+}
+
+// 过渡动画
+.file-fade-enter-active,
+.file-fade-leave-active {
+  transition: all var(--transition-normal);
+}
+
+.file-fade-enter-from,
+.file-fade-leave-to {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+// 适配暗黑模式
+html.dark .upload-file-item {
+  background: var(--neutral-800);
+  border-color: var(--neutral-700);
+  
+  &:hover {
+    box-shadow: var(--shadow-md);
+  }
+}
+
+html.dark .file-name {
+  color: var(--neutral-300);
+  
+  &:hover {
+    color: var(--primary-light);
+  }
+}
+
+html.dark .upload-tip {
+  color: var(--neutral-400);
+}
+
+html.dark .file-icon {
+  color: var(--primary-light);
 }
 </style>

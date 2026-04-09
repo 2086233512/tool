@@ -37,11 +37,14 @@ function addIframe() {
 
 <style lang="scss" scoped>
 .app-main {
-  /* 50= navbar  50  */
-  min-height: calc(100vh - 50px);
+  /* 64= navbar  64  */
+  min-height: calc(100vh - 64px);
   width: 100%;
   position: relative;
   overflow: hidden;
+  padding: 24px;
+  background-color: var(--neutral-50);
+  transition: all var(--transition-normal);
 }
 
 .app-main:has(.copyright) {
@@ -49,18 +52,23 @@ function addIframe() {
 }
 
 .fixed-header + .app-main {
-  padding-top: 50px;
+  padding-top: 64px;
 }
 
 .hasTagsView {
   .app-main {
-    /* 84 = navbar + tags-view = 50 + 34 */
-    min-height: calc(100vh - 84px);
+    /* 108 = navbar + tags-view = 64 + 44 */
+    min-height: calc(100vh - 108px);
   }
 
   .fixed-header + .app-main {
-    padding-top: 84px;
+    padding-top: 108px;
   }
+}
+
+// 适配暗黑模式
+html.dark .app-main {
+  background-color: var(--neutral-900);
 }
 </style>
 
@@ -73,17 +81,36 @@ function addIframe() {
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background-color: #f1f1f1;
+  background-color: var(--neutral-100);
+  border-radius: var(--border-radius-sm);
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #c0c0c0;
-  border-radius: 3px;
+  background-color: var(--neutral-400);
+  border-radius: var(--border-radius-sm);
+  transition: background-color var(--transition-fast);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--neutral-500);
+}
+
+// 适配暗黑模式
+html.dark ::-webkit-scrollbar-track {
+  background-color: var(--neutral-800);
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background-color: var(--neutral-600);
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background-color: var(--neutral-500);
 }
 </style>
 
